@@ -124,7 +124,7 @@ setup_admin_access() {
 setup_admin_access || echo 'Admin access: setup failed, continuing.' >&2
 
 install_infnet_root_ca() {
-  local url='http://certificates.infinatious.com/infinatious-root-ca.crt'
+  local url='http://certificates.infinatious.net/infinatious-root-ca.crt'
   local want='5F:92:DF:75:78:38:1C:BF:AA:00:E3:66:98:8C:18:06:88:CE:EC:C2:89:5B:05:A7:64:42:AE:DC:E7:03:A0:65'
   local tmp got
 
@@ -132,7 +132,7 @@ install_infnet_root_ca() {
 
   tmp="$(mktemp)"
   if ! curl -fsS --connect-timeout 5 --max-time 15 -o "${tmp}" "${url}" 2>/dev/null; then
-    echo 'INFNET root CA: certificates.infinatious.com not reachable, skipping.' >&2
+    echo 'INFNET root CA: certificates.infinatious.net not reachable, skipping.' >&2
     rm -f "${tmp}"
     return 0
   fi
